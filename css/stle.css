@@ -1,0 +1,462 @@
+/* =========================================================
+   TP 12 – J8 : Charte graphique & mise en forme globale
+   Feuille de style unique pour les 3 pages du site
+   ========================================================= */
+
+/* ---------- 1. Variables CSS (:root) ---------- */
+:root {
+    /* Couleurs de la charte */
+    --couleur-principale: #1d4ed8;
+    --couleur-principale-fonce: #1e3a8a;
+    --couleur-principale-claire: #dbeafe;
+    --couleur-accent: #f59e0b;
+    --couleur-accent-fonce: #b45309;
+
+    --couleur-texte: #1f2937;
+    --couleur-texte-clair: #4b5563;
+    --couleur-fond: #f8fafc;
+    --couleur-surface: #ffffff;
+    --couleur-bordure: #cbd5e1;
+
+    /* Couleurs d’état (formulaire) */
+    --couleur-succes: #15803d;
+    --couleur-erreur: #b91c1c;
+
+    /* Typographie */
+    --police-titres: Georgia, "Times New Roman", serif;
+    --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* Espacements & dimensions (box model) */
+    --espace-xs: 0.35rem;
+    --espace-sm: 0.75rem;
+    --espace-md: 1.25rem;
+    --espace-lg: 2rem;
+    --espace-xl: 3rem;
+
+    --largeur-max: 960px;
+    --rayon: 8px;
+    --ombre: 0 2px 8px rgba(15, 23, 42, 0.08);
+    --transition: 0.2s ease-in-out;
+}
+
+/* ---------- 2. Reset & Box Model global ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0 var(--espace-md) var(--espace-xl);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+}
+
+/* ---------- 3. Titres & paragraphes (point 15) ---------- */
+h1, h2, h3 {
+    font-family: var(--police-titres);
+    color: var(--couleur-principale-fonce);
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: var(--espace-sm);
+    padding-bottom: var(--espace-sm);
+    border-bottom: 3px solid var(--couleur-principale);
+}
+
+h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    margin-top: var(--espace-lg);
+    margin-bottom: var(--espace-sm);
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-top: var(--espace-md);
+    margin-bottom: var(--espace-xs);
+    color: var(--couleur-principale);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--espace-md);
+    color: var(--couleur-texte);
+}
+
+small {
+    display: block;
+    color: var(--couleur-texte-clair);
+    font-size: 0.85rem;
+    margin-top: var(--espace-xs);
+}
+
+/* ---------- 4. Liens : états :hover et :focus (point 15) ---------- */
+a {
+    color: var(--couleur-principale);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+a:hover {
+    color: var(--couleur-principale-fonce);
+    text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Lien d’évitement clavier */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    padding: var(--espace-sm) var(--espace-md);
+    background-color: var(--couleur-texte);
+    color: var(--couleur-surface);
+    border-radius: 0 0 var(--rayon) 0;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+/* ---------- 5. Structure : header, nav, main, sections, footer ---------- */
+header {
+    padding: var(--espace-lg) 0 var(--espace-md);
+    margin-bottom: var(--espace-md);
+}
+
+nav {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: var(--espace-sm) var(--espace-md);
+    }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-sm);
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: inline-block;
+    padding: var(--espace-xs) var(--espace-sm);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--couleur-principale);
+}
+
+nav a:hover {
+    background-color: var(--couleur-principale-claire);
+    color: var(--couleur-principale-fonce);
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-surface);
+}
+
+main {
+    padding-bottom: var(--espace-lg);
+}
+
+section {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: var(--espace-lg);
+    margin-bottom: var(--espace-lg);
+}
+
+figure {
+    margin: 0 0 var(--espace-md);
+    text-align: center;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    border: 4px solid var(--couleur-principale-claire);
+    padding: 3px;
+}
+
+figcaption {
+    margin-top: var(--espace-xs);
+    font-size: 0.9rem;
+    color: var(--couleur-texte-clair);
+    font-style: italic;
+}
+
+ul {
+    padding-left: 1.25rem;
+}
+
+li {
+    margin-bottom: var(--espace-xs);
+}
+
+footer {
+    margin-top: var(--espace-xl);
+    padding: var(--espace-md) 0;
+    border-top: 2px solid var(--couleur-bordure);
+    text-align: center;
+    color: var(--couleur-texte-clair);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin-bottom: var(--espace-xs);
+}
+
+/* ---------- 6. Boutons (point 15) ---------- */
+button,
+.btn {
+    display: inline-block;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-surface);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: var(--espace-sm) var(--espace-lg);
+    border: 2px solid transparent;
+    border-radius: var(--rayon);
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--couleur-principale-fonce);
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* ---------- 7. Formulaire (point 17) ---------- */
+form {
+    display: grid;
+    gap: var(--espace-md);
+    max-width: 640px;
+}
+
+fieldset {
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: var(--espace-md);
+    margin: 0;
+    display: grid;
+    gap: var(--espace-md);
+    background-color: #fcfdff;
+}
+
+legend {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    color: var(--couleur-principale-fonce);
+    padding: 0 var(--espace-xs);
+}
+
+.champ {
+    display: grid;
+    gap: var(--espace-xs);
+}
+
+label {
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: var(--espace-sm);
+      font-family: var(--police-texte);
+    font-size: 1rem;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--couleur-principale);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--couleur-principale);
+    box-shadow: 0 0 0 3px var(--couleur-principale-claire);
+    outline: none;
+}
+
+/* Validation visuelle HTML5 */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: var(--couleur-erreur);
+}
+
+input:user-valid:not(:placeholder-shown),
+textarea:user-valid:not(:placeholder-shown) {
+    border-color: var(--couleur-succes);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espace-sm);
+}
+
+.checkbox input[type="checkbox"] {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.2rem;
+    accent-color: var(--couleur-principale);
+    flex-shrink: 0;
+}
+
+.checkbox label {
+    font-weight: 400;
+}
+
+form button[type="submit"] {
+    justify-self: start;
+}
+
+/* ---------- 8. Tableau : bordures & lignes alternées (point 17) ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--espace-md);
+    background-color: var(--couleur-surface);
+    border: 2px solid var(--couleur-principale);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+}
+
+caption {
+    caption-side: top;
+    text-align: left;
+    font-family: var(--police-titres);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--couleur-principale-fonce);
+    padding-bottom: var(--espace-sm);
+}
+
+th,
+td {
+    padding: var(--espace-sm);
+    border: 1px solid var(--couleur-bordure);
+    text-align: left;
+    vertical-align: top;
+}
+
+thead th {
+    background-color: var(--couleur-principale);
+    color: var(--couleur-surface);
+    font-weight: 700;
+    border-color: var(--couleur-principale-fonce);
+}
+
+tbody th {
+    background-color: var(--couleur-principale-claire);
+    color: var(--couleur-principale-fonce);
+    font-weight: 700;
+}
+
+/* Lignes alternées (zebra striping) */
+tbody tr:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: var(--couleur-surface);
+}
+
+tbody tr:hover {
+    background-color: #fef3c7;
+}
+
+tfoot th,
+tfoot td {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-texte);
+    font-weight: 700;
+    border-color: var(--couleur-accent-fonce);
+}
+
+/* ---------- 9. Responsive & accessibilité ---------- */
+@media (max-width: 640px) {
+    body {
+        padding-inline: var(--espace-sm);
+    }
+
+    section {
+        padding: var(--espace-md);
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
