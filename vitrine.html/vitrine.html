@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GROUP MEDIASOFT — Agence digitale : développement web, mobile, cloud, design UI/UX et data.">
+    <title>GROUP MEDIASOFT — Agence Digitale</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/vitrine.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <!-- ===== BLOC 1 : HEADER ===== -->
+    <header class="site-header">
+        <div class="conteneur entete-flex">
+            <a class="logo" href="vitrine.html" aria-label="Accueil GROUP MEDIASOFT">
+                <span class="logo-icone" aria-hidden="true">M</span>
+                <span class="logo-texte">GROUP <strong>MEDIASOFT</strong></span>
+            </a>
+
+            <nav class="nav-principale" aria-label="Navigation vitrine">
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#methode">Méthode</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="index.html">Portfolio perso</a></li>
+                </ul>
+            </nav>
+
+            <a class="btn btn-cta" href="#contact">Demander un devis</a>
+        </div>
+    </header>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main id="contenu">
+
+        <!-- BLOC 2 : HERO -->
+        <section class="hero" aria-labelledby="hero-titre">
+            <div class="conteneur hero-grille">
+                <div class="hero-texte">
+                    <p class="badge">★ Agence digitale certifiée</p>
+                    <h1 id="hero-titre">Nous transformons vos idées en <span class="surligne">solutions digitales</span> performantes.</h1>
+                    <p class="hero-sous-titre">
+                        Développement web &amp; mobile, Cloud, UI/UX et Data.
+                        GROUP MEDIASOFT accompagne les entreprises de la stratégie au déploiement.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primaire" href="#contact">Lancer mon projet</a>
+                        <a class="btn btn-secondaire" href="#realisations">Voir nos réalisations</a>
+                    </div>
+                </div>
+
+                <figure class="hero-visuel">
+                    <img src="https://picsum.photos/seed/mediasoft-hero/900/650"
+                         alt="Équipe GROUP MEDIASOFT travaillant sur un tableau de bord digital"
+                         width="900"
+                         height="650">
+                </figure>
+            </div>
+        </section>
+
+        <!-- BLOC 3 : STATS -->
+        <section class="stats" aria-label="Chiffres clés">
+            <div class="conteneur stats-grille">
+                <div class="stat">
+                    <strong>150+</strong>
+                    <span>Projets livrés</span>
+                </div>
+                <div class="stat">
+                    <strong>40+</strong>
+                    <span>Experts passionnés</span>
+                </div>
+                <div class="stat">
+                    <strong>98%</strong>
+                    <span>Clients satisfaits</span>
+                </div>
+                <div class="stat">
+                    <strong>12</strong>
+                    <span>Pays couverts</span>
+                </div>
+            </div>
+        </section>
+  <!-- BLOC 4 : SERVICES -->
+        <section id="services" class="section" aria-labelledby="services-titre">
+            <div class="conteneur">
+                <div class="section-entete">
+                    <p class="surtitre">Nos expertises</p>
+                    <h2 id="services-titre">Des services pensés pour votre croissance</h2>
+                </div>
+
+                <div class="grille-services">
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">💻</span>
+                        <h3>Développement Web</h3>
+                        <p>Sites vitrines, plateformes SaaS et applications métier sur mesure, rapides et accessibles.</p>
+                    </article>
+
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">📱</span>
+                        <h3>Applications Mobiles</h3>
+                        <p>Applications iOS et Android natives ou cross-platform avec une expérience fluide.</p>
+                    </article>
+
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">☁️</span>
+                        <h3>Cloud &amp; DevOps</h3>
+                        <p>Architecture cloud, automatisation des déploiements et supervision haute disponibilité.</p>
+                    </article>
+
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">🎨</span>
+                        <h3>Design UI / UX</h3>
+                        <p>Recherche utilisateur, wireframes et design systems modernes centrés sur l’usage.</p>
+                    </article>
+
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">📊</span>
+                        <h3>Data &amp; IA</h3>
+                        <p>Tableaux de bord décisionnels, pipelines de données et intégration d’IA générative.</p>
+                    </article>
+
+                    <article class="carte-service">
+                        <span class="icone" aria-hidden="true">🛡️</span>
+                        <h3>Cybersécurité</h3>
+                        <p>Audits, sécurisation des applications et mise en conformité RGPD.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOC 5 : MÉTHODE -->
+        <section id="methode" class="section section-alternee" aria-labelledby="methode-titre">
+            <div class="conteneur">
+                <div class="section-entete">
+                    <p class="surtitre">Notre méthode</p>
+                    <h2 id="methode-titre">4 étapes claires, du cadrage au lancement</h2>
+                </div>
+
+                <ol class="grille-process">
+                    <li class="etape">
+                        <span class="numero">01</span>
+                        <h3>Découverte</h3>
+                        <p>Ateliers de cadrage pour comprendre vos objectifs et vos utilisateurs.</p>
+                    </li>
+                    <li class="etape">
+                        <span class="numero">02</span>
+                        <h3>Design</h3>
+                        <p>Maquettes Figma interactives validées avant la moindre ligne de code.</p>
+                    </li>
+                    <li class="etape">
+                        <span class="numero">03</span>
+                        <h3>Développement</h3>
+                        <p>Sprints agiles avec démonstrations régulières et code testé.</p>
+                    </li>
+                    <li class="etape">
+                        <span class="numero">04</span>
+                        <h3>Lancement</h3>
+                        <p>Mise en production, formation de vos équipes et suivi des performances.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- BLOC 6 : RÉALISATIONS -->
+        <section id="realisations" class="section" aria-labelledby="realisations-titre">
+            <div class="conteneur">
+                <div class="section-entete">
+                    <p class="surtitre">Nos réalisations</p>
+                    <h2 id="realisations-titre">Des projets qui parlent d’eux-mêmes</h2>
+                </div>
+
+                <div class="grille-realisations">
+                    <article class="carte-projet">
+                        <img src="https://picsum.photos/seed/mediasoft-1/600/400"
+                             alt="Interface du portail client Novatech"
+                             width="600" height="400" loading="lazy">
+                        <div class="carte-projet-corps">
+                            <span class="tag">SaaS B2B</span>
+                            <h3>Portail client Novatech</h3>
+                            <p>Réduction de 35 % du temps de traitement des demandes clients.</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-projet">
+                        <img src="https://picsum.photos/seed/mediasoft-2/600/400"
+                             alt="Application mobile de livraison FastColis"
+                             width="600" height="400" loading="lazy">
+                        <div class="carte-projet-corps">
+                            <span class="tag">Mobile</span>
+                            <h3>Application FastColis</h3>
+                            <p>Suivi de colis en temps réel et +50 000 téléchargements la 1re année.</p>
+                        </div>
+                    </article>
+
+                    <article class="carte-projet">
+                        <img src="https://picsum.photos/seed/mediasoft-3/600/400"
+                             alt="Tableau de bord analytique pour le groupe Sahel Énergie"
+                             width="600" height="400" loading="lazy">
+                        <div class="carte-projet-corps">
+                            <span class="tag">Data &amp; Cloud</span>
+                            <h3>Dashboard Sahel Énergie</h3>
+                            <p>Centralisation de 8 sources de données dans une interface unique.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOC 7 : TÉMOIGNAGE -->
+        <section class="temoignage" aria-labelledby="temoignage-titre">
+            <div class="conteneur">
+                <blockquote>
+                    <p id="temoignage-titre">
+                        « GROUP MEDIASOFT a livré notre plateforme en avance, avec une qualité
+                        et une clarté de communication rares. Un partenaire de confiance. »
+                    </p>
+                    <footer>
+                        <cite>— Aminata Traoré, Directrice Produit chez Novatech</cite>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- BLOC 8 : CTA FINAL -->
+        <section id="contact" class="cta-final" aria-labelledby="cta-titre">
+            <div class="conteneur cta-contenu">
+                <h2 id="cta-titre">Prêt à concrétiser votre prochain projet digital ?</h2>
+                <p>Échangeons 30 minutes autour de vos besoins. Réponse garantie sous 24 h ouvrées.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-cta" href="contact.html">Nous contacter</a>
+                    <a class="btn btn-secondaire-clair" href="mailto:contact@groupmediasoft.com">contact@groupmediasoft.com</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== BLOC 9 : FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="conteneur footer-grille">
+            <div>
+                <a class="logo logo-footer" href="vitrine.html">
+                    <span class="logo-icone" aria-hidden="true">M</span>
+                    <span class="logo-texte">GROUP <strong>MEDIASOFT</strong></span>
+                </a>
+                <p class="footer-desc">Agence digitale spécialisée en développement web, mobile et Cloud.</p>
+            </div>
+
+            <nav aria-label="Liens services">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#services">Développement Web</a></li>
+                    <li><a href="#services">Applications Mobiles</a></li>
+                    <li><a href="#services">Cloud &amp; DevOps</a></li>
+                    <li><a href="#services">Data &amp; IA</a></li>
+                </ul>
+            </nav>
+
+            <nav aria-label="Liens entreprise">
+                <h3>Entreprise</h3>
+                <ul>
+                    <li><a href="#methode">Notre méthode</a></li>
+                    <li><a href="#realisations">Réalisations</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.html">Portfolio TP</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="conteneur footer-bas">
+            <p>&copy; 2025 GROUP MEDIASOFT — Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

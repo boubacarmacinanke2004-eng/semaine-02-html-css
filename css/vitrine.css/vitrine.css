@@ -1,0 +1,720 @@
+:root {
+    /* Couleurs */
+    --couleur-primaire: #0b1f3a;
+    --couleur-primaire-claire: #1e3a5f;
+    --couleur-accent: #2563eb;
+    --couleur-accent-fonce: #1d4ed8;
+    --couleur-cta: #f97316;
+    --couleur-cta-fonce: #ea580c;
+
+    --couleur-fond: #f8fafc;
+    --couleur-surface: #ffffff;
+    --couleur-surface-alternee: #eef2ff;
+
+    --couleur-texte: #0f172a;
+    --couleur-texte-clair: #64748b;
+    --couleur-bordure: #e2e8f0;
+
+    /* Typographie */
+    --police-titres: "Montserrat", system-ui, sans-serif;
+    --police-texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --taille-h1: clamp(1.9rem, 6vw, 3.25rem);
+    --taille-h2: clamp(1.5rem, 4vw, 2.25rem);
+    --taille-h3: 1.15rem;
+    --taille-texte: 1rem;
+    --taille-small: 0.875rem;
+
+    /* Espacements (échelle 4 / 8 / 16 / 24 / 32 / 48 / 64) */
+    --espace-1: 0.25rem;
+    --espace-2: 0.5rem;
+    --espace-3: 1rem;
+    --espace-4: 1.5rem;
+    --espace-5: 2rem;
+    --espace-6: 3rem;
+    --espace-7: 4rem;
+
+    /* Layout */
+    --largeur-max: 1200px;
+    --rayon: 12px;
+    --rayon-petit: 8px;
+    --ombre: 0 4px 20px rgba(15, 23, 42, 0.08);
+    --ombre-forte: 0 12px 32px rgba(15, 23, 42, 0.14);
+    --transition: 0.2s ease-in-out;
+}
+
+/* ---------- 2. RESET & BOX MODEL ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: var(--taille-texte);
+    line-height: 1.6;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-fond);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+h1, h2, h3 {
+    font-family: var(--police-titres);
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Accessibilité focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--couleur-cta);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--couleur-primaire);
+    color: #fff;
+    padding: var(--espace-2) var(--espace-3);
+    z-index: 999;
+}
+
+.skip-link:focus {
+    left: var(--espace-3);
+    top: var(--espace-2);
+}
+
+/* Conteneur central */
+.conteneur {
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin-inline: auto;
+    padding-inline: var(--espace-3);
+}
+
+/* ---------- 3. BOUTONS ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-2);
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--rayon-petit);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--transition), color var(--transition),
+                transform var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-cta {
+    background-color: var(--couleur-cta);
+    color: #fff;
+}
+
+.btn-cta:hover {
+    background-color: var(--couleur-cta-fonce);
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+}
+
+.btn-primaire {
+    background-color: var(--couleur-accent);
+    color: #fff;
+}
+
+.btn-primaire:hover {
+    background-color: var(--couleur-accent-fonce);
+}
+
+.btn-secondaire {
+    background-color: transparent;
+    color: var(--couleur-primaire);
+    border-color: var(--couleur-bordure);
+}
+
+.btn-secondaire:hover {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+.btn-secondaire-clair {
+    background-color: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-secondaire-clair:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #fff;
+}
+
+/* =========================================================
+   MOBILE D’ABORD (base < 768px)
+   ========================================================= */
+
+/* ---------- 4. HEADER (Flexbox vertical sur mobile) ---------- */
+.site-header {
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid var(--couleur-bordure);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.entete-flex {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+    padding-block: var(--espace-3);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    font-family: var(--police-titres);
+    font-size: 1.15rem;
+    color: var(--couleur-primaire);
+    letter-spacing: 0.02em;
+}
+
+.logo-icone {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: var(--rayon-petit);
+    background: linear-gradient(135deg, var(--couleur-accent), var(--couleur-primaire));
+    color: #fff;
+    font-weight: 800;
+}
+
+.nav-principale ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+}
+
+.nav-principale a {
+    display: block;
+    padding: var(--espace-2) var(--espace-2);
+    font-weight: 500;
+    color: var(--couleur-texte);
+    border-radius: var(--rayon-petit);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-principale a:hover {
+    background-color: var(--couleur-surface-alternee);
+    color: var(--couleur-accent);
+}
+
+.site-header .btn-cta {
+    align-self: flex-start;
+}
+
+/* ---------- 5. HERO (1 colonne sur mobile) ---------- */
+.hero {
+    padding-block: var(--espace-6);
+    background:
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 55%),
+        var(--couleur-fond);
+}
+
+.hero-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-5);
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: var(--couleur-accent-fonce);
+    font-size: var(--taille-small);
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: var(--espace-3);
+}
+
+.hero h1 {
+    font-size: var(--taille-h1);
+    font-weight: 800;
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-3);
+}
+
+.surligne {
+    color: var(--couleur-accent);
+    position: relative;
+}
+
+.hero-sous-titre {
+    font-size: 1.05rem;
+    color: var(--couleur-texte-clair);
+    margin-bottom: var(--espace-4);
+    max-width: 52ch;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+}
+
+.hero-visuel {
+    margin: 0;
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre-forte);
+}
+
+/* ---------- 6. STATS (1 colonne sur mobile) ---------- */
+.stats {
+    background-color: var(--couleur-primaire);
+     color: #fff;
+    padding-block: var(--espace-5);
+}
+
+.stats-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-family: var(--police-titres);
+    font-size: 2rem;
+    color: #60a5fa;
+    line-height: 1.1;
+}
+
+.stat span {
+    font-size: var(--taille-small);
+    color: #cbd5e1;
+}
+
+/* ---------- 7. SECTIONS GÉNÉRIQUES ---------- */
+.section {
+    padding-block: var(--espace-6);
+}
+
+.section-alternee {
+    background-color: var(--couleur-surface-alternee);
+}
+
+.section-entete {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto var(--espace-5);
+}
+
+.surtitre {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--taille-small);
+    font-weight: 700;
+    color: var(--couleur-accent);
+    margin-bottom: var(--espace-2);
+}
+
+.section h2 {
+    font-size: var(--taille-h2);
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-2);
+}
+
+/* ---------- 8. SERVICES (1 colonne mobile) ---------- */
+.grille-services {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+}
+
+.carte-service {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: var(--espace-4);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.carte-service:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-forte);
+    border-color: var(--couleur-accent);
+}
+
+.carte-service .icone {
+    display: inline-grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.4rem;
+    background-color: var(--couleur-surface-alternee);
+    border-radius: var(--rayon-petit);
+    margin-bottom: var(--espace-3);
+}
+
+.carte-service h3 {
+    font-size: var(--taille-h3);
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-2);
+}
+
+.carte-service p {
+    color: var(--couleur-texte-clair);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* ---------- 9. MÉTHODE (1 colonne mobile) ---------- */
+.grille-process {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+    counter-reset: etape;
+}
+
+.etape {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon);
+    padding: var(--espace-4);
+    border: 1px solid var(--couleur-bordure);
+    position: relative;
+}
+
+.numero {
+    display: inline-block;
+    font-family: var(--police-titres);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--couleur-accent);
+    margin-bottom: var(--espace-2);
+}
+
+.etape h3 {
+    font-size: var(--taille-h3);
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-2);
+}
+
+.etape p {
+    color: var(--couleur-texte-clair);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* ---------- 10. RÉALISATIONS (1 colonne mobile) ---------- */
+.grille-realisations {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+}
+
+.carte-projet {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    border: 1px solid var(--couleur-bordure);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte-projet:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre-forte);
+}
+
+.carte-projet img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.carte-projet-corps {
+    padding: var(--espace-4);
+}
+
+.tag {
+    display: inline-block;
+    background-color: #dbeafe;
+    color: var(--couleur-accent-fonce);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: var(--espace-2);
+}
+
+.carte-projet h3 {
+    font-size: var(--taille-h3);
+    color: var(--couleur-primaire);
+    margin-bottom: var(--espace-2);
+}
+
+.carte-projet p {
+    color: var(--couleur-texte-clair);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* ---------- 11. TÉMOIGNAGE ---------- */
+.temoignage {
+    padding-block: var(--espace-6);
+    background-color: var(--couleur-surface);
+    border-block: 1px solid var(--couleur-bordure);
+}
+
+.temoignage blockquote {
+    margin: 0 auto;
+    max-width: 760px;
+    text-align: center;
+}
+
+.temoignage p {
+    font-family: var(--police-titres);
+    font-size: clamp(1.15rem, 3vw, 1.5rem);
+    font-weight: 600;
+    color: var(--couleur-primaire);
+    line-height: 1.45;
+    margin-bottom: var(--espace-3);
+}
+
+.temoignage cite {
+    font-style: normal;
+    font-size: var(--taille-small);
+    color: var(--couleur-texte-clair);
+}
+
+/* ---------- 12. CTA FINAL ---------- */
+.cta-final {
+    background: linear-gradient(135deg, var(--couleur-primaire), var(--couleur-accent-fonce));
+    color: #fff;
+    padding-block: var(--espace-7);
+    text-align: center;
+}
+
+.cta-final h2 {
+    font-size: var(--taille-h2);
+    color: #fff;
+    margin-bottom: var(--espace-3);
+}
+
+.cta-final p {
+    color: #dbeafe;
+    margin-bottom: var(--espace-4);
+}
+
+.cta-final .hero-actions {
+    align-items: center;
+}
+
+/* ---------- 13. FOOTER (1 colonne mobile) ---------- */
+.site-footer {
+    background-color: var(--couleur-primaire);
+    color: #cbd5e1;
+    padding-top: var(--espace-6);
+}
+
+.footer-grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-5);
+    padding-bottom: var(--espace-5);
+}
+
+.logo-footer {
+    color: #fff;
+    margin-bottom: var(--espace-3);
+}
+
+.footer-desc {
+    font-size: 0.9rem;
+    max-width: 36ch;
+}
+
+.site-footer h3 {
+    color: #fff;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--espace-3);
+}
+
+.site-footer ul {
+    display: grid;
+    gap: var(--espace-2);
+}
+
+.site-footer li a {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    transition: color var(--transition);
+}
+
+.site-footer li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-bas {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-block: var(--espace-4);
+    text-align: center;
+    font-size: 0.85rem;
+}
+.footer-bas p {
+    margin: 0;
+}
+
+/* =========================================================
+   TABLETTE : min-width 768px (2 colonnes)
+   ========================================================= */
+@media (min-width: 768px) {
+    .conteneur {
+        padding-inline: var(--espace-4);
+    }
+
+    /* Header horizontal */
+    .entete-flex {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-principale ul {
+        flex-direction: row;
+        gap: var(--espace-2);
+    }
+
+    .site-header .btn-cta {
+        align-self: auto;
+    }
+
+    /* Hero 2 colonnes */
+    .hero-grille {
+        grid-template-columns: 1.1fr 1fr;
+        gap: var(--espace-5);
+    }
+
+    .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    /* Stats 2×2 */
+    .stats-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Services 2 colonnes */
+    .grille-services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Méthode 2 colonnes */
+    .grille-process {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Réalisations 2 colonnes */
+    .grille-realisations {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Footer 2 colonnes */
+    .footer-grille {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .cta-final .hero-actions {
+        justify-content: center;
+    }
+}
+
+/* =========================================================
+   ORDINATEUR : min-width 1024px (3 colonnes & pleine ampleur)
+   ========================================================= */
+@media (min-width: 1024px) {
+    .conteneur {
+        padding-inline: var(--espace-5);
+    }
+
+    .hero {
+        padding-block: var(--espace-7);
+    }
+
+    .stats-grille {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Services : 3 colonnes */
+    .grille-services {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Méthode : 4 étapes alignées */
+    .grille-process {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Réalisations : 3 colonnes */
+    .grille-realisations {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section {
+        padding-block: var(--espace-7);
+    }
+}
+
+/* Préférence utilisateur : réduire les animations */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
