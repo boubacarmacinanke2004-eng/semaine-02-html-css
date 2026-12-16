@@ -1,11 +1,6 @@
-/* =========================================================
-   TP 12 – J8 : Charte graphique & mise en forme globale
-   Feuille de style unique pour les 3 pages du site
-   ========================================================= */
 
 /* ---------- 1. Variables CSS (:root) ---------- */
 :root {
-    /* Couleurs de la charte */
     --couleur-principale: #1d4ed8;
     --couleur-principale-fonce: #1e3a8a;
     --couleur-principale-claire: #dbeafe;
@@ -18,15 +13,12 @@
     --couleur-surface: #ffffff;
     --couleur-bordure: #cbd5e1;
 
-    /* Couleurs d’état (formulaire) */
     --couleur-succes: #15803d;
     --couleur-erreur: #b91c1c;
 
-    /* Typographie */
     --police-titres: Georgia, "Times New Roman", serif;
     --police-texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-    /* Espacements & dimensions (box model) */
     --espace-xs: 0.35rem;
     --espace-sm: 0.75rem;
     --espace-md: 1.25rem;
@@ -39,7 +31,7 @@
     --transition: 0.2s ease-in-out;
 }
 
-/* ---------- 2. Reset & Box Model global ---------- */
+/* ---------- 2. Reset & Box Model ---------- */
 *,
 *::before,
 *::after {
@@ -52,18 +44,42 @@ html {
 }
 
 body {
-    margin: 0;
+    margin: 0 auto;
     padding: 0 var(--espace-md) var(--espace-xl);
+    max-width: var(--largeur-max);
     font-family: var(--police-texte);
-    font-size: 1rem;
     line-height: 1.65;
     color: var(--couleur-texte);
     background-color: var(--couleur-fond);
-    max-width: var(--largeur-max);
-    margin-inline: auto;
 }
 
-/* ---------- 3. Titres & paragraphes (point 15) ---------- */
+/* ---------- 3. Images fluides (point 22) ---------- */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+figure {
+    margin: 0 0 var(--espace-md);
+    text-align: center;
+}
+
+figure img {
+    margin-inline: auto;
+    border-radius: 50%;
+    border: 4px solid var(--couleur-principale-claire);
+    padding: 3px;
+}
+
+figcaption {
+    margin-top: var(--espace-xs);
+    font-size: 0.9rem;
+    color: var(--couleur-texte-clair);
+    font-style: italic;
+}
+
+/* ---------- 4. Titres & paragraphes ---------- */
 h1, h2, h3 {
     font-family: var(--police-titres);
     color: var(--couleur-principale-fonce);
@@ -72,21 +88,21 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
-    margin-bottom: var(--espace-sm);
-    padding-bottom: var(--espace-sm);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    margin-bottom: var(--espace-xs);
+    padding-bottom: var(--espace-xs);
     border-bottom: 3px solid var(--couleur-principale);
 }
 
 h2 {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    margin-top: var(--espace-lg);
-    margin-bottom: var(--espace-sm);
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    margin-top: 0;
+    margin-bottom: var(--espace-md);
 }
 
 h3 {
-    font-size: 1.2rem;
-    margin-top: var(--espace-md);
+    font-size: 1.15rem;
+    margin-top: 0;
     margin-bottom: var(--espace-xs);
     color: var(--couleur-principale);
 }
@@ -94,7 +110,6 @@ h3 {
 p {
     margin-top: 0;
     margin-bottom: var(--espace-md);
-    color: var(--couleur-texte);
 }
 
 small {
@@ -104,7 +119,7 @@ small {
     margin-top: var(--espace-xs);
 }
 
-/* ---------- 4. Liens : états :hover et :focus (point 15) ---------- */
+/* ---------- 5. Liens, focus & skip-link ---------- */
 a {
     color: var(--couleur-principale);
     text-decoration: underline;
@@ -127,7 +142,6 @@ textarea:focus-visible {
     border-radius: 3px;
 }
 
-/* Lien d’évitement clavier */
 .skip-link {
     position: absolute;
     left: -9999px;
@@ -143,48 +157,67 @@ textarea:focus-visible {
     left: 0;
 }
 
-/* ---------- 5. Structure : header, nav, main, sections, footer ---------- */
-header {
-    padding: var(--espace-lg) 0 var(--espace-md);
-    margin-bottom: var(--espace-md);
+/* ---------- 6. En-tête + Menu avec Flexbox (point 19) ---------- */
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-md);
+     padding: var(--espace-lg) 0 var(--espace-md);
+    margin-bottom: var(--espace-lg);
+    border-bottom: 1px solid var(--couleur-bordure);
 }
 
-nav {
+.marque {
+    flex: 1 1 280px;
+}
+
+.marque p {
+    margin-bottom: 0;
+    color: var(--couleur-texte-clair);
+}
+
+.entete nav {
+    flex: 0 1 auto;
     background-color: var(--couleur-surface);
     border: 1px solid var(--couleur-bordure);
     border-radius: var(--rayon);
     box-shadow: var(--ombre);
-    padding: var(--espace-sm) var(--espace-md);
-    }
+    padding: var(--espace-xs) var(--espace-sm);
+}
 
-nav ul {
+.entete nav ul {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espace-sm);
+    align-items: center;
+    gap: var(--espace-xs);
     margin: 0;
     padding: 0;
 }
 
-nav a {
+.entete nav a {
     display: inline-block;
     padding: var(--espace-xs) var(--espace-sm);
     border-radius: 6px;
     text-decoration: none;
     font-weight: 600;
     color: var(--couleur-principale);
+    white-space: nowrap;
 }
 
-nav a:hover {
+.entete nav a:hover {
     background-color: var(--couleur-principale-claire);
     color: var(--couleur-principale-fonce);
 }
 
-nav a[aria-current="page"] {
+.entete nav a[aria-current="page"] {
     background-color: var(--couleur-principale);
     color: var(--couleur-surface);
 }
 
+/* ---------- 7. Sections & listes ---------- */
 main {
     padding-bottom: var(--espace-lg);
 }
@@ -198,26 +231,6 @@ section {
     margin-bottom: var(--espace-lg);
 }
 
-figure {
-    margin: 0 0 var(--espace-md);
-    text-align: center;
-}
-
-figure img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 50%;
-    border: 4px solid var(--couleur-principale-claire);
-    padding: 3px;
-}
-
-figcaption {
-    margin-top: var(--espace-xs);
-    font-size: 0.9rem;
-    color: var(--couleur-texte-clair);
-    font-style: italic;
-}
-
 ul {
     padding-left: 1.25rem;
 }
@@ -226,20 +239,39 @@ li {
     margin-bottom: var(--espace-xs);
 }
 
-footer {
-    margin-top: var(--espace-xl);
-    padding: var(--espace-md) 0;
-    border-top: 2px solid var(--couleur-bordure);
-    text-align: center;
+/* ---------- 8. Compétences en cartes avec CSS Grid (point 20) ---------- */
+.grille-competences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colonnes sur ordinateur */
+    gap: var(--espace-md);
+    list-style: none;
+    padding: 0;
+    margin: var(--espace-md) 0 0;
+}
+
+.carte {
+    margin: 0;
+    padding: var(--espace-md);
+    background-color: var(--couleur-fond);
+    border: 1px solid var(--couleur-bordure);
+    border-top: 4px solid var(--couleur-principale);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.carte:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.15);
+}
+
+.carte p {
+    margin-bottom: 0;
     color: var(--couleur-texte-clair);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
 }
 
-footer p {
-    margin-bottom: var(--espace-xs);
-}
-
-/* ---------- 6. Boutons (point 15) ---------- */
+/* ---------- 9. Boutons ---------- */
 button,
 .btn {
     display: inline-block;
@@ -265,8 +297,7 @@ button:active,
 .btn:active {
     transform: translateY(1px);
 }
-
-/* ---------- 7. Formulaire (point 17) ---------- */
+/* ---------- 10. Formulaire (TP 12) ---------- */
 form {
     display: grid;
     gap: var(--espace-md);
@@ -307,7 +338,7 @@ select,
 textarea {
     width: 100%;
     padding: var(--espace-sm);
-      font-family: var(--police-texte);
+    font-family: var(--police-texte);
     font-size: 1rem;
     color: var(--couleur-texte);
     background-color: var(--couleur-surface);
@@ -332,7 +363,6 @@ textarea:focus {
     outline: none;
 }
 
-/* Validation visuelle HTML5 */
 input:user-invalid,
 select:user-invalid,
 textarea:user-invalid {
@@ -371,15 +401,13 @@ form button[type="submit"] {
     justify-self: start;
 }
 
-/* ---------- 8. Tableau : bordures & lignes alternées (point 17) ---------- */
+/* ---------- 11. Tableau (TP 12) ---------- */
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: var(--espace-md);
     background-color: var(--couleur-surface);
     border: 2px solid var(--couleur-principale);
-    border-radius: var(--rayon);
-    overflow: hidden;
     box-shadow: var(--ombre);
 }
 
@@ -414,7 +442,6 @@ tbody th {
     font-weight: 700;
 }
 
-/* Lignes alternées (zebra striping) */
 tbody tr:nth-child(even) {
     background-color: #f1f5f9;
 }
@@ -435,10 +462,37 @@ tfoot td {
     border-color: var(--couleur-accent-fonce);
 }
 
-/* ---------- 9. Responsive & accessibilité ---------- */
-@media (max-width: 640px) {
-    body {
-        padding-inline: var(--espace-sm);
+/* ---------- 12. Pied de page ---------- */
+footer {
+    margin-top: var(--espace-xl);
+    padding: var(--espace-md) 0;
+    border-top: 2px solid var(--couleur-bordure);
+    text-align: center;
+    color: var(--couleur-texte-clair);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin-bottom: var(--espace-xs);
+}
+
+/* =========================================================
+   13. MEDIA QUERIES (points 21 & 23)
+   ========================================================= */
+
+/* Tablette : 2 colonnes à 768 px et moins */
+@media (max-width: 768px) {
+    .grille-competences {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .entete {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .entete nav ul {
+        justify-content: flex-start;
     }
 
     section {
@@ -452,6 +506,46 @@ tfoot td {
     }
 }
 
+/* Mobile : 1 colonne + menu vertical à 480 px et moins */
+@media (max-width: 480px) {
+    body {
+        padding-inline: var(--espace-sm);
+    }
+
+    .grille-competences {
+        grid-template-columns: 1fr; /* 1 colonne sur mobile */
+    }
+
+    /* Menu vertical sur mobile (point 23) */
+    .entete nav {
+        width: 100%;
+    }
+
+    .entete nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--espace-xs);
+    }
+
+    .entete nav a {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: var(--espace-sm);
+    }
+
+    form button[type="submit"],
+    button,
+    .btn {
+        width: 100%;
+    }
+
+    section {
+        padding: var(--espace-sm);
+    }
+}
+
+/* Respect des préférences d’animation */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -3,96 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Page de prÃ©sentation personnelle de Boubacar MacinankÃ©, dÃ©veloppeur web junior.">
-    <title>Boubacar MacinankÃ© â€” DÃ©veloppeur Web Junior</title>
-<link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="Page de présentation personnelle de Boubacar Macinanké, développeur web junior.">
+    <title>Boubacar Macinanké — Développeur Web Junior</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- ===== EN-TÃŠTE ===== -->
-    <header id="haut">
-        <h1>Boubacar MacinankÃ©</h1>
-        <p>DÃ©veloppeur web junior passionnÃ© par le HTML, le CSS et lâ€™accessibilitÃ©.</p>
+    <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+    <!-- ===== EN-TÊTE + MENU (Flexbox) ===== -->
+    <header class="entete" id="haut">
+        <div class="marque">
+            <h1>Boubacar Macinanké</h1>
+            <p>Développeur web junior passionné par le HTML, le CSS et l’accessibilité.</p>
+        </div>
+
+        <nav aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html" aria-current="page">Accueil</a></li>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="formation.html">Formation</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
-    <!-- ===== NAVIGATION ===== -->
-    <nav aria-label="Navigation principale">
-        <ul>
-            <li><a href="#presentation">PrÃ©sentation</a></li>
-            <li><a href="#competences">CompÃ©tences</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
     <!-- ===== CONTENU PRINCIPAL ===== -->
-    <main>
+    <main id="contenu">
 
-        <!-- Section prÃ©sentation -->
         <section id="presentation">
-            <h2>PrÃ©sentation</h2>
+            <h2>Présentation</h2>
 
             <figure>
-                <img src="https://via.placeholder.com/200"
-                     alt="Pictures/IMG_E2002.JPG, dÃ©veloppeur web junior"
+                <img src="https://picsum.photos/200"
+                     alt="Portrait de Boubacar Macinanké, développeur web junior"
                      width="200"
                      height="200">
-                <figcaption>Photo de profil â€” Boubacar MacinankÃ©</figcaption>
+                <figcaption>Photo de profil — Boubacar Macinanké</figcaption>
             </figure>
 
             <h3>Mon parcours</h3>
             <p>
-                AprÃ¨s une reconversion professionnelle, jâ€™ai dÃ©couvert le dÃ©veloppement web
-                et je me forme aujourdâ€™hui au HTML sÃ©mantique et au CSS moderne.
+                Après une reconversion professionnelle, j’ai découvert le développement web
+                et je me forme aujourd’hui au HTML sémantique et au CSS moderne.
             </p>
 
             <h3>Mes objectifs</h3>
             <p>
-                MaÃ®triser les bonnes pratiques dâ€™accessibilitÃ© et crÃ©er des interfaces
+                Maîtriser les bonnes pratiques d’accessibilité et créer des interfaces
                 claires, robustes et responsives.
             </p>
         </section>
 
-        <!-- Section compÃ©tences -->
+        <!-- ===== COMPÉTENCES EN CARTES (CSS Grid) ===== -->
         <section id="competences">
-            <h2>CompÃ©tences</h2>
+            <h2>Compétences</h2>
 
-            <h3>Techniques</h3>
-            <ul>
-                <li>HTML5 sÃ©mantique</li>
-                <li>CSS3 (Flexbox, Grid)</li>
-                <li>Git &amp; GitHub</li>
-                <li>AccessibilitÃ© (WCAG)</li>
+            <ul class="grille-competences">
+                <li class="carte">
+                    <h3>HTML5 sémantique</h3>
+                    <p>Structuration accessible et valide W3C avec les bonnes balises.</p>
+                </li>
+                <li class="carte">
+                    <h3>CSS3 &amp; Responsive</h3>
+                    <p>Flexbox, CSS Grid, variables et media queries adaptées.</p>
+                </li>
+                <li class="carte">
+                    <h3>Git &amp; GitHub</h3>
+                    <p>Gestion de versions, commits conventionnels et travail collaboratif.</p>
+                </li>
+                <li class="carte">
+                    <h3>Accessibilité (WCAG)</h3>
+                    <p>Navigation clavier, contrastes suffisants et attributs ARIA.</p>
+                </li>
+                <li class="carte">
+                    <h3>Formulaires &amp; Tableaux</h3>
+                    <p>Labels associés, validations HTML5 et données tabulaires lisibles.</p>
+                </li>
+                <li class="carte">
+                    <h3>Rigueur &amp; Curiosité</h3>
+                    <p>Veille technique, tests navigateur et amélioration continue.</p>
+                </li>
             </ul>
-
-            <h3>Transverses</h3>
-            <ul>
-                <li>Rigueur</li>
-                <li>CuriositÃ©</li>
-                <li>Travail en Ã©quipe</li>
-            </ul>
-        </section>
-
-        <!-- Section contact -->
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>
-                Retrouvez-moi sur
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
-                ou consultez la
-                <a href="https://developer.mozilla.org/fr/docs/Web/HTML"
-                   target="_blank"
-                   rel="noopener noreferrer">documentation MDN</a>
-                pour en savoir plus sur le HTML.
-            </p>
         </section>
 
     </main>
 
-    <!-- ===== PIED DE PAGE ===== -->
     <footer>
-        <p>&copy; 2025 Boubacar MacinankÃ© â€” Tous droits rÃ©servÃ©s.</p>
+        <p>&copy; 2025 Boubacar Macinanké — Tous droits réservés.</p>
         <p><a href="#haut">Retour en haut de page</a></p>
     </footer>
 
 </body>
-</html
+</html>
